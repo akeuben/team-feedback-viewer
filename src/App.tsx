@@ -34,6 +34,10 @@ const engagementResponses = {
     "I like to talk to my teammate about what is happening in the video": 3,
     "I like to think about how to put the recipe together when watching to cooking videos": 4,
     "I don't find the videos useful": 2,
+    "I have submitted 2 COMPLETE recipes this semester": 3,
+    "I have submitted 2 recipes this semester (with missing information)": 2,
+    "I have submitted 3 or more COMPLETE recipes this semester": 4,
+    "I have yet to submit a recipe": 1,
 }
 
 const instructionResponses = {
