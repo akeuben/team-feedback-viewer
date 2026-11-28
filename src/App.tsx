@@ -99,24 +99,24 @@ interface MergeModalProps {
     onClose: () => void;
 }
 
-const mapReflection = (response: string, choices: Record<string, number>) => {
+const mapReflection = (response: string, choices: Record<string, number>, debugName: string) => {
     for(const choice of Object.keys(choices)) {
         if(response.toLowerCase().trim().replace(/ +/g, ' ').includes(choice.toLowerCase().trim().replace(/ +/g, ' '))) {
             return choices[choice];
         }
     }
-    alert("unknown response detected");
+    alert(`unknown response detected for category: ${debugName}:\n\nSend this to the developer: <<${response}>> (desired grade: _)`);
     return -Infinity;
 }
 
 const ReflectionTable: FC<StudentReflectionProps> = ({reflection}) => {
-    const professional = mapReflection(reflection.professional, professionalResponses);
-    const engagement = mapReflection(reflection.engagement, engagementResponses);
-    const instructions = mapReflection(reflection.instructions, instructionResponses);
-    const sousChef = mapReflection(reflection.sousChef, sousChefResponses);
-    const recipe = mapReflection(reflection.recipe, recipeResponses);
-    const questions = mapReflection(reflection.questions, questionsResponses);
-    const project = mapReflection(reflection.project, projectResponses);
+    const professional = mapReflection(reflection.professional, professionalResponses, "professional");
+    const engagement = mapReflection(reflection.engagement, engagementResponses, "engagement");
+    const instructions = mapReflection(reflection.instructions, instructionResponses, "instructions");
+    const sousChef = mapReflection(reflection.sousChef, sousChefResponses, "sousChef");
+    const recipe = mapReflection(reflection.recipe, recipeResponses, "recipe");
+    const questions = mapReflection(reflection.questions, questionsResponses, "questions");
+    const project = mapReflection(reflection.project, projectResponses, "project");
 
     const outcomeProfessionalism = professional;
     const outcomeInterest = (engagement + instructions + sousChef + recipe + questions) / 5;
