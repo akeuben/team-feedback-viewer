@@ -44,6 +44,7 @@ const instructionResponses = {
     "I stop for instructions on cooking days but get distracted": 2,
     "I stop to HEAR the instructions from Mrs. K on cooking days": 3,
     "I stop to LISTEN to the instructions from Mrs. K on cooking days": 4,
+    "I stop to LISTEN to the instructions from Mrs. K": 4,
     "I am usually too busy in the kitchen to stop and listen to instructions on cooking days": 2,
 }
 
